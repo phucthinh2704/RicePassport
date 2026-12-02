@@ -250,6 +250,324 @@
 				}
 			}
 
+			.hero-carousel {
+				position: relative;
+				width: 100%;
+				height: clamp(460px, 46vw, 620px);
+				overflow: hidden;
+				isolation: isolate;
+				background: #123b2b;
+				color: #fff;
+			}
+			.hero-slides,
+			.hero-slide {
+				position: absolute;
+				inset: 0;
+			}
+			.hero-slide {
+				z-index: 0;
+				opacity: 0;
+				visibility: hidden;
+				transition:
+					opacity 0.75s ease,
+					visibility 0.75s ease;
+			}
+			.hero-slide.active {
+				z-index: 1;
+				opacity: 1;
+				visibility: visible;
+			}
+			.hero-slide img {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: center;
+				transform: scale(1.025);
+				transition: transform 7s ease;
+			}
+			.hero-slide.active img {
+				transform: scale(1);
+			}
+			.hero-slide::after {
+				position: absolute;
+				inset: 0;
+				content: "";
+				background:
+					linear-gradient(
+						90deg,
+						rgba(5, 31, 22, 0.88) 0%,
+						rgba(7, 45, 29, 0.72) 38%,
+						rgba(9, 44, 27, 0.2) 72%,
+						rgba(9, 44, 27, 0.08) 100%
+					),
+					linear-gradient(0deg, rgba(0, 0, 0, 0.35), transparent 45%);
+			}
+			.hero-inner {
+				position: relative;
+				z-index: 2;
+				display: flex;
+				align-items: center;
+				width: min(1320px, 100%);
+				height: 100%;
+				margin: 0 auto;
+				padding: 44px 34px 92px;
+			}
+			.hero-copy {
+				max-width: 690px;
+			}
+			.hero-slide.active .hero-copy {
+				animation: heroCopyIn 0.7s ease both;
+			}
+			@keyframes heroCopyIn {
+				from {
+					opacity: 0;
+					transform: translateY(14px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+			.hero-kicker {
+				display: inline-flex;
+				align-items: center;
+				gap: 9px;
+				margin-bottom: 20px;
+				padding: 8px 13px;
+				border: 1px solid rgba(255, 255, 255, 0.34);
+				border-radius: 999px;
+				background: rgba(15, 89, 52, 0.45);
+				backdrop-filter: blur(8px);
+				color: #e8f5e9;
+				font-size: 12px;
+				font-weight: 800;
+				letter-spacing: 0.11em;
+				text-transform: uppercase;
+			}
+			.hero-kicker::before {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background: #f4bd48;
+				content: "";
+				box-shadow: 0 0 0 4px rgba(244, 189, 72, 0.16);
+			}
+			.hero-title {
+				max-width: 700px;
+				margin-bottom: 18px;
+				color: #fff;
+				font-size: clamp(36px, 4.1vw, 62px);
+				font-weight: 800;
+				letter-spacing: -0.035em;
+				line-height: 1.06;
+				text-wrap: balance;
+				text-shadow: 0 3px 22px rgba(0, 0, 0, 0.2);
+			}
+			.hero-description {
+				max-width: 590px;
+				margin-bottom: 28px;
+				color: rgba(255, 255, 255, 0.88);
+				font-size: clamp(15px, 1.35vw, 18px);
+				line-height: 1.7;
+			}
+			.hero-actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px;
+			}
+			.hero-action {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 10px;
+				min-height: 48px;
+				padding: 0 19px;
+				border: 1px solid transparent;
+				border-radius: 7px;
+				cursor: pointer;
+				font-size: 14px;
+				font-weight: 750;
+				transition:
+					background 0.2s ease,
+					transform 0.2s ease,
+					border-color 0.2s ease;
+			}
+			.hero-action:hover {
+				transform: translateY(-2px);
+			}
+			.hero-action-primary {
+				background: #f1b83f;
+				color: #173e27;
+			}
+			.hero-action-primary:hover {
+				background: #ffd267;
+			}
+			.hero-action-secondary {
+				border-color: rgba(255, 255, 255, 0.62);
+				background: rgba(255, 255, 255, 0.1);
+				backdrop-filter: blur(8px);
+				color: #fff;
+			}
+			.hero-action-secondary:hover {
+				border-color: #fff;
+				background: rgba(255, 255, 255, 0.2);
+			}
+			.hero-carousel-controls {
+				position: absolute;
+				z-index: 3;
+				bottom: 25px;
+				left: 50%;
+				display: flex;
+				align-items: center;
+				gap: 9px;
+				transform: translateX(-50%);
+			}
+			.hero-arrow,
+			.hero-dot {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				flex: 0 0 auto;
+				border: 1px solid rgba(255, 255, 255, 0.56);
+				background: rgba(8, 38, 26, 0.38);
+				color: #fff;
+				cursor: pointer;
+				transition:
+					background 0.2s ease,
+					width 0.2s ease,
+					transform 0.2s ease;
+			}
+			.hero-arrow {
+				width: 36px;
+				height: 36px;
+				border-radius: 50%;
+				font-size: 13px;
+			}
+			.hero-dot {
+				width: 10px;
+				height: 10px;
+				padding: 0;
+				border-radius: 99px;
+			}
+			.hero-dot.active {
+				width: 28px;
+				border-color: #f1b83f;
+				background: #f1b83f;
+			}
+			.hero-arrow:hover,
+			.hero-dot:hover {
+				background: rgba(255, 255, 255, 0.3);
+			}
+			.hero-count {
+				position: absolute;
+				z-index: 3;
+				right: max(24px, calc((100vw - 1320px) / 2 + 34px));
+				bottom: 31px;
+				color: rgba(255, 255, 255, 0.82);
+				font-size: 13px;
+				font-weight: 700;
+				font-variant-numeric: tabular-nums;
+				letter-spacing: 0.1em;
+			}
+			.hero-count-current {
+				color: #f1b83f;
+				font-size: 20px;
+			}
+			.hero-sr-only {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				padding: 0;
+				margin: -1px;
+				overflow: hidden;
+				clip: rect(0, 0, 0, 0);
+				white-space: nowrap;
+				border: 0;
+			}
+			.hero-carousel button:focus-visible {
+				outline: 3px solid #f1b83f;
+				outline-offset: 3px;
+			}
+			@media (max-width: 760px) {
+				.hero-carousel {
+					height: 590px;
+				}
+				.hero-slide::after {
+					background: linear-gradient(
+						0deg,
+						rgba(5, 31, 22, 0.9) 0%,
+						rgba(7, 45, 29, 0.67) 55%,
+						rgba(9, 44, 27, 0.14) 100%
+					);
+				}
+				.hero-inner {
+					align-items: flex-end;
+					padding: 36px 22px 102px;
+				}
+				.hero-copy {
+					max-width: 600px;
+				}
+				.hero-kicker {
+					margin-bottom: 14px;
+					font-size: 10px;
+				}
+				.hero-title {
+					margin-bottom: 13px;
+					font-size: clamp(32px, 8vw, 48px);
+				}
+				.hero-description {
+					margin-bottom: 19px;
+					font-size: 15px;
+					line-height: 1.55;
+				}
+				.hero-action {
+					min-height: 44px;
+					padding: 0 13px;
+					font-size: 13px;
+				}
+				.hero-carousel-controls {
+					bottom: 17px;
+					gap: 7px;
+				}
+				.hero-arrow {
+					width: 32px;
+					height: 32px;
+				}
+				.hero-count {
+					right: 16px;
+					bottom: 24px;
+					font-size: 11px;
+				}
+			}
+			@media (max-width: 420px) {
+				.hero-carousel {
+					height: 625px;
+				}
+				.hero-actions {
+					align-items: stretch;
+					flex-direction: column;
+				}
+				.hero-action {
+					justify-content: space-between;
+				}
+				.hero-count {
+					display: none;
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.hero-slide,
+				.hero-slide img,
+				.hero-action {
+					animation: none;
+					transition: none;
+				}
+				.hero-slide.active .hero-copy {
+					animation: none;
+				}
+			}
+
 			.page-section {
 				display: none;
 				animation: fadeIn 0.35s ease;
@@ -1111,6 +1429,144 @@
 			id="page-home"
 			class="page-section active">
 			<div
+				class="hero-carousel"
+				id="heroCarousel"
+				role="region"
+				aria-roledescription="carousel"
+				data-i18n-aria-label="hero_carousel_label"
+				aria-label="Điểm nổi bật RiceTrace Mekong">
+				<div class="hero-slides" id="heroSlides">
+					<article class="hero-slide active" data-hero-slide="0" aria-hidden="false">
+						<img
+							src="./images/hero-digital-traceability.jpg"
+							alt=""
+							data-i18n-alt="hero_image_alt_1"
+							fetchpriority="high"
+							decoding="async" />
+						<div class="hero-inner">
+							<div class="hero-copy">
+								<div class="hero-kicker" data-i18n="hero_kicker_1">TRUY XUẤT NGUỒN GỐC · HỘ CHIẾU SỐ</div>
+								<h1 class="hero-title" data-i18n="hero_title_1">Mỗi lô lúa có một hành trình rõ ràng</h1>
+								<p class="hero-description" data-i18n="hero_desc_1">Ghi lại giống lúa, quá trình canh tác và ngày thu hoạch trong một hồ sơ số dễ theo dõi, sẵn sàng chia sẻ bằng mã QR.</p>
+								<div class="hero-actions">
+									<button class="hero-action hero-action-primary" type="button" onclick="nav('page-farmer')">
+										<span data-i18n="hero_primary_cta">Khai báo lô lúa</span>
+										<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+									</button>
+									<button class="hero-action hero-action-secondary" type="button" onclick="nav('page-business')">
+										<span data-i18n="hero_secondary_cta">Xem nguồn cung</span>
+										<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+					</article>
+
+					<article class="hero-slide" data-hero-slide="1" aria-hidden="true">
+						<img data-src="./images/hero-cooperative-farmer.jpg" alt="" data-i18n-alt="hero_image_alt_2" loading="lazy" decoding="async" />
+						<div class="hero-inner">
+							<div class="hero-copy">
+								<div class="hero-kicker" data-i18n="hero_kicker_2">KẾT NỐI NÔNG DÂN VÀ DOANH NGHIỆP</div>
+								<h2 class="hero-title" data-i18n="hero_title_2">Bán lúa đúng giá trị, đến đúng người mua</h2>
+								<p class="hero-description" data-i18n="hero_desc_2">Hợp tác xã đưa lô lúa lên hệ thống để doanh nghiệp tìm nguồn hàng, gửi đề nghị thương lượng và đặt cọc trực tiếp.</p>
+								<div class="hero-actions">
+									<button class="hero-action hero-action-primary" type="button" onclick="nav('page-farmer')">
+										<span data-i18n="hero_primary_cta">Khai báo lô lúa</span>
+										<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+									</button>
+									<button class="hero-action hero-action-secondary" type="button" onclick="nav('page-business')">
+										<span data-i18n="hero_secondary_cta">Xem nguồn cung</span>
+										<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+					</article>
+
+					<article class="hero-slide" data-hero-slide="2" aria-hidden="true">
+						<img data-src="./images/hero-sourcing-map.jpg" alt="" data-i18n-alt="hero_image_alt_3" loading="lazy" decoding="async" />
+						<div class="hero-inner">
+							<div class="hero-copy">
+								<div class="hero-kicker" data-i18n="hero_kicker_3">BẢN ĐỒ VÙNG NGUYÊN LIỆU</div>
+								<h2 class="hero-title" data-i18n="hero_title_3">Biết nguồn cung trước ngày thu hoạch</h2>
+								<p class="hero-description" data-i18n="hero_desc_3">Doanh nghiệp xem vị trí vùng trồng, sản lượng dự kiến, giống lúa và trạng thái từng lô hàng trên cùng một bản đồ.</p>
+								<div class="hero-actions">
+									<button class="hero-action hero-action-primary" type="button" onclick="nav('page-business')">
+										<span data-i18n="hero_map_cta">Mở bản đồ nguồn cung</span>
+										<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+									</button>
+									<button class="hero-action hero-action-secondary" type="button" onclick="nav('page-economics')">
+										<span data-i18n="hero_economics_cta">Xem mô phỏng kinh tế</span>
+										<i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+					</article>
+
+					<article class="hero-slide" data-hero-slide="3" aria-hidden="true">
+						<img data-src="./images/hero-low-carbon.jpg" alt="" data-i18n-alt="hero_image_alt_4" loading="lazy" decoding="async" />
+						<div class="hero-inner">
+							<div class="hero-copy">
+								<div class="hero-kicker" data-i18n="hero_kicker_4">CANH TÁC BỀN VỮNG · ESG</div>
+								<h2 class="hero-title" data-i18n="hero_title_4">Theo dõi dấu chân carbon từ đồng ruộng</h2>
+								<p class="hero-description" data-i18n="hero_desc_4">Nhật ký canh tác ghi nhận phân bón và cách quản lý nước, giúp mô phỏng phát thải và khuyến khích quy trình lúa phát thải thấp.</p>
+								<div class="hero-actions">
+									<button class="hero-action hero-action-primary" type="button" onclick="nav('page-farmer')">
+										<span data-i18n="hero_farming_cta">Xem nhật ký canh tác</span>
+										<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+									</button>
+									<button class="hero-action hero-action-secondary" type="button" onclick="nav('page-economics')">
+										<span data-i18n="hero_economics_cta">Xem mô phỏng kinh tế</span>
+										<i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+					</article>
+
+					<article class="hero-slide" data-hero-slide="4" aria-hidden="true">
+						<img data-src="./images/hero-harvest.jpg" alt="" data-i18n-alt="hero_image_alt_5" loading="lazy" decoding="async" />
+						<div class="hero-inner">
+							<div class="hero-copy">
+								<div class="hero-kicker" data-i18n="hero_kicker_5">TỪ ĐỒNG RUỘNG ĐẾN THỊ TRƯỜNG</div>
+								<h2 class="hero-title" data-i18n="hero_title_5">Giữ trọn câu chuyện của từng hạt gạo</h2>
+								<p class="hero-description" data-i18n="hero_desc_5">Thông tin nguồn gốc và quy trình được kết nối trên một hành trình liền mạch, để nông dân và doanh nghiệp cùng chủ động hơn.</p>
+								<div class="hero-actions">
+									<button class="hero-action hero-action-primary" type="button" onclick="nav('page-business')">
+										<span data-i18n="hero_secondary_cta">Xem nguồn cung</span>
+										<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+									</button>
+									<button class="hero-action hero-action-secondary" type="button" onclick="nav('page-resource')">
+										<span data-i18n="hero_resources_cta">Khám phá tài nguyên</span>
+										<i class="fa-solid fa-book-open" aria-hidden="true"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+					</article>
+				</div>
+
+				<div class="hero-carousel-controls" role="group" data-i18n-aria-label="hero_controls_label" aria-label="Điều khiển ảnh nổi bật">
+					<button class="hero-arrow" type="button" onclick="changeHeroSlide(-1)" data-i18n-aria-label="hero_previous" aria-label="Slide trước">
+						<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+					</button>
+					<button class="hero-dot active" type="button" data-hero-dot="0" onclick="goToHeroSlide(0)" data-i18n-aria-label="hero_dot_1" aria-label="Đến slide 1" aria-current="true"></button>
+					<button class="hero-dot" type="button" data-hero-dot="1" onclick="goToHeroSlide(1)" data-i18n-aria-label="hero_dot_2" aria-label="Đến slide 2"></button>
+					<button class="hero-dot" type="button" data-hero-dot="2" onclick="goToHeroSlide(2)" data-i18n-aria-label="hero_dot_3" aria-label="Đến slide 3"></button>
+					<button class="hero-dot" type="button" data-hero-dot="3" onclick="goToHeroSlide(3)" data-i18n-aria-label="hero_dot_4" aria-label="Đến slide 4"></button>
+					<button class="hero-dot" type="button" data-hero-dot="4" onclick="goToHeroSlide(4)" data-i18n-aria-label="hero_dot_5" aria-label="Đến slide 5"></button>
+					<button class="hero-arrow hero-autoplay-toggle" id="heroAutoplayToggle" type="button" onclick="toggleHeroAutoplay()" data-i18n-aria-label="hero_pause" aria-label="Tạm dừng trình chiếu">
+						<i class="fa-solid fa-pause" aria-hidden="true"></i>
+					</button>
+					<button class="hero-arrow" type="button" onclick="changeHeroSlide(1)" data-i18n-aria-label="hero_next" aria-label="Slide tiếp theo">
+						<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+					</button>
+				</div>
+				<div class="hero-count" aria-hidden="true"><span id="heroSlideNumber" class="hero-count-current">01</span> / 05</div>
+			</div>
+
+			<div
 				class="dashboard-layout"
 				style="
 					flex-direction: column;
@@ -1120,7 +1576,7 @@
 				<div
 					class="content-section"
 					style="width: 100%; text-align: center; padding: 50px 30px">
-					<h1
+					<h2
 						style="
 							color: var(--primary-green);
 							margin-bottom: 20px;
@@ -1130,7 +1586,7 @@
 						<span data-i18n="home_intro_title"
 							>Giới thiệu RiceTrace Mekong</span
 						>
-					</h1>
+					</h2>
 					<p
 						style="
 							font-size: 17px;
@@ -2615,6 +3071,13 @@
 				platformCostPerTon: 50000,
 				buyerCommissionPct: 1.5,
 			};
+			let heroSlideIndex = 0;
+			let heroPointerInside = false;
+			let heroHasFocus = false;
+			let heroTouchStartX = null;
+			let heroAutoplayPaused = false;
+			let heroAutoplayUserPlaying = false;
+			let heroAutoplayTimer = null;
 
 			// ==========================================
 			// 1. TẬP TRUNG TỪ ĐIỂN i18next (JSON RESOURCES)
@@ -2667,6 +3130,48 @@
 						time_12min: "12 phút đọc",
 
 						// Phần Landing Page
+						hero_carousel_label: "Điểm nổi bật RiceTrace Mekong",
+						hero_controls_label: "Điều khiển ảnh nổi bật",
+						hero_previous: "Ảnh trước",
+						hero_next: "Ảnh tiếp theo",
+						hero_pause: "Tạm dừng trình chiếu",
+						hero_play: "Phát trình chiếu",
+						hero_dot_1: "Đến hình 1",
+						hero_dot_2: "Đến hình 2",
+						hero_dot_3: "Đến hình 3",
+						hero_dot_4: "Đến hình 4",
+						hero_dot_5: "Đến hình 5",
+						hero_kicker_1: "TRUY XUẤT NGUỒN GỐC · HỘ CHIẾU SỐ",
+						hero_title_1: "Mỗi lô lúa có một hành trình rõ ràng",
+						hero_desc_1:
+							"Ghi lại giống lúa, quá trình canh tác và ngày thu hoạch trong một hồ sơ số dễ theo dõi, sẵn sàng chia sẻ bằng mã QR.",
+						hero_kicker_2: "KẾT NỐI NÔNG DÂN VÀ DOANH NGHIỆP",
+						hero_title_2: "Bán lúa đúng giá trị, đến đúng người mua",
+						hero_desc_2:
+							"Hợp tác xã đưa lô lúa lên hệ thống để doanh nghiệp tìm nguồn hàng, gửi đề nghị thương lượng và đặt cọc trực tiếp.",
+						hero_kicker_3: "BẢN ĐỒ VÙNG NGUYÊN LIỆU",
+						hero_title_3: "Biết nguồn cung trước ngày thu hoạch",
+						hero_desc_3:
+							"Doanh nghiệp xem vị trí vùng trồng, sản lượng dự kiến, giống lúa và trạng thái từng lô hàng trên cùng một bản đồ.",
+						hero_kicker_4: "CANH TÁC BỀN VỮNG · ESG",
+						hero_title_4: "Theo dõi dấu chân carbon từ đồng ruộng",
+						hero_desc_4:
+							"Nhật ký canh tác ghi nhận phân bón và cách quản lý nước, giúp mô phỏng phát thải và khuyến khích quy trình lúa phát thải thấp.",
+						hero_kicker_5: "TỪ ĐỒNG RUỘNG ĐẾN THỊ TRƯỜNG",
+						hero_title_5: "Giữ trọn câu chuyện của từng hạt gạo",
+						hero_desc_5:
+							"Thông tin nguồn gốc và quy trình được kết nối trên một hành trình liền mạch, để nông dân và doanh nghiệp cùng chủ động hơn.",
+						hero_primary_cta: "Khai báo lô lúa",
+						hero_secondary_cta: "Xem nguồn cung",
+						hero_map_cta: "Mở bản đồ nguồn cung",
+						hero_economics_cta: "Xem mô phỏng kinh tế",
+						hero_farming_cta: "Xem nhật ký canh tác",
+						hero_resources_cta: "Khám phá tài nguyên",
+						hero_image_alt_1: "Điện thoại hiển thị dữ liệu nông trại",
+						hero_image_alt_2: "Nông dân gieo trồng trên ruộng lúa",
+						hero_image_alt_3: "Nông dân làm việc giữa cánh đồng lúa xanh",
+						hero_image_alt_4: "Nông dân chuẩn bị ruộng lúa lúc hoàng hôn",
+						hero_image_alt_5: "Nông dân thu hoạch lúa chín",
 						home_intro_title: "Giới thiệu RiceTrace Mekong",
 						home_intro_desc:
 							"RiceTrace Mekong là nền tảng số hóa vùng trồng và kết nối trực tiếp nông dân Đồng bằng sông Cửu Long với doanh nghiệp xuất khẩu. Thông qua 'Hộ chiếu số' (Rice Passport), chúng tôi minh bạch hóa dữ liệu canh tác, xóa bỏ trung gian để giúp doanh nghiệp chủ động nguồn hàng đạt chuẩn và nông dân bán lúa đúng giá trị.",
@@ -2879,6 +3384,48 @@
 						time_12min: "12 min read",
 
 						// Landing Page Translation
+						hero_carousel_label: "RiceTrace Mekong highlights",
+						hero_controls_label: "Featured image controls",
+						hero_previous: "Previous slide",
+						hero_next: "Next slide",
+						hero_pause: "Pause slideshow",
+						hero_play: "Play slideshow",
+						hero_dot_1: "Go to slide 1",
+						hero_dot_2: "Go to slide 2",
+						hero_dot_3: "Go to slide 3",
+						hero_dot_4: "Go to slide 4",
+						hero_dot_5: "Go to slide 5",
+						hero_kicker_1: "TRACEABILITY · DIGITAL RICE PASSPORT",
+						hero_title_1: "Every rice lot has a clear journey",
+						hero_desc_1:
+							"Record the rice variety, farming process, and harvest date in an easy-to-follow digital profile that can be shared by QR code.",
+						hero_kicker_2: "CONNECTING FARMERS AND BUYERS",
+						hero_title_2: "Help rice reach the right buyer at its true value",
+						hero_desc_2:
+							"Cooperatives publish rice lots so businesses can find supply, negotiate directly, and place a deposit.",
+						hero_kicker_3: "RICE SOURCING MAP",
+						hero_title_3: "See supply before harvest begins",
+						hero_desc_3:
+							"Businesses can view growing locations, estimated volume, rice varieties, and lot status on one map.",
+						hero_kicker_4: "SUSTAINABLE FARMING · ESG",
+						hero_title_4: "Track the carbon footprint from the field",
+						hero_desc_4:
+							"Farming logs record fertilizer use and water management to estimate emissions and encourage lower-emission rice practices.",
+						hero_kicker_5: "FROM FIELD TO MARKET",
+						hero_title_5: "Keep the story behind every grain of rice",
+						hero_desc_5:
+							"Origin and farming records connect in one clear journey, helping both farmers and businesses plan with confidence.",
+						hero_primary_cta: "Declare a rice lot",
+						hero_secondary_cta: "Explore sourcing",
+						hero_map_cta: "Open sourcing map",
+						hero_economics_cta: "View economic simulation",
+						hero_farming_cta: "View farming logbook",
+						hero_resources_cta: "Explore resources",
+						hero_image_alt_1: "Phone displaying farm data",
+						hero_image_alt_2: "Farmer sowing rice in a paddy",
+						hero_image_alt_3: "Farmer working in a green rice field",
+						hero_image_alt_4: "Farmer preparing a rice field at sunset",
+						hero_image_alt_5: "Farmer harvesting ripe rice",
 						home_intro_title: "About RiceTrace Mekong",
 						home_intro_desc:
 							"RiceTrace Mekong is a digital farming platform connecting Mekong Delta farmers directly with export enterprises. Through the 'Digital Rice Passport', we ensure cultivation data transparency and eliminate middlemen, helping businesses secure qualified sourcing and allowing farmers to sell at true value.",
@@ -3064,8 +3611,154 @@
 					const key = el.getAttribute("data-i18n");
 					el.innerHTML = i18next.t(key);
 				});
+				document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+					el.setAttribute("alt", i18next.t(el.dataset.i18nAlt));
+				});
+				document
+					.querySelectorAll("[data-i18n-aria-label]")
+					.forEach((el) => {
+						el.setAttribute(
+							"aria-label",
+							i18next.t(el.dataset.i18nAriaLabel),
+						);
+					});
+				updateHeroAutoplayControl();
 				document.getElementById("currentLangLabel").innerText =
 					i18next.language === "vi" ? "EN" : "VI";
+			}
+
+			function updateHeroAutoplayControl() {
+				const button = document.getElementById("heroAutoplayToggle");
+				if (!button) return;
+
+				const label = i18next.t(
+					heroAutoplayPaused ? "hero_play" : "hero_pause",
+				);
+				button.setAttribute("aria-label", label);
+				button.innerHTML =
+					'<i class="fa-solid ' +
+					(heroAutoplayPaused ? "fa-play" : "fa-pause") +
+					'" aria-hidden="true"></i>';
+			}
+
+			function setHeroSlide(index) {
+				const slides = Array.from(
+					document.querySelectorAll("[data-hero-slide]"),
+				);
+				if (!slides.length) return;
+
+				heroSlideIndex = (index + slides.length) % slides.length;
+				loadHeroSlideImage(slides[heroSlideIndex]);
+				loadHeroSlideImage(slides[(heroSlideIndex + 1) % slides.length]);
+				slides.forEach((slide, slideIndex) => {
+					const active = slideIndex === heroSlideIndex;
+					slide.classList.toggle("active", active);
+					slide.setAttribute("aria-hidden", String(!active));
+				});
+
+				document.querySelectorAll("[data-hero-dot]").forEach((dot, dotIndex) => {
+					const active = dotIndex === heroSlideIndex;
+					dot.classList.toggle("active", active);
+					if (active) dot.setAttribute("aria-current", "true");
+					else dot.removeAttribute("aria-current");
+				});
+
+				const number = document.getElementById("heroSlideNumber");
+				if (number) {
+					number.innerText = String(heroSlideIndex + 1).padStart(2, "0");
+				}
+			}
+
+			function loadHeroSlideImage(slide) {
+				const image = slide?.querySelector("img[data-src]");
+				if (!image) return;
+
+				image.src = image.dataset.src;
+				image.removeAttribute("data-src");
+			}
+
+			function changeHeroSlide(direction) {
+				setHeroSlide(heroSlideIndex + direction);
+			}
+
+			function goToHeroSlide(index) {
+				setHeroSlide(index);
+			}
+
+			function startHeroAutoplay() {
+				if (heroAutoplayTimer !== null) return;
+
+				heroAutoplayTimer = window.setInterval(() => {
+					const homePage = document.getElementById("page-home");
+					const shouldPauseForInteraction =
+						heroPointerInside || heroHasFocus;
+					if (
+						!heroAutoplayPaused &&
+						(!shouldPauseForInteraction || heroAutoplayUserPlaying) &&
+						!document.hidden &&
+						homePage?.classList.contains("active")
+					) {
+						changeHeroSlide(1);
+					}
+				}, 6500);
+			}
+
+			function toggleHeroAutoplay() {
+				heroAutoplayPaused = !heroAutoplayPaused;
+				heroAutoplayUserPlaying = !heroAutoplayPaused;
+				updateHeroAutoplayControl();
+				if (!heroAutoplayPaused) startHeroAutoplay();
+			}
+
+			function initializeHeroCarousel() {
+				const carousel = document.getElementById("heroCarousel");
+				if (!carousel || carousel.dataset.initialized === "true") return;
+				carousel.dataset.initialized = "true";
+
+				carousel.addEventListener("pointerenter", () => {
+					heroPointerInside = true;
+				});
+				carousel.addEventListener("pointerleave", () => {
+					heroPointerInside = false;
+				});
+				carousel.addEventListener("focusin", () => {
+					heroHasFocus = true;
+				});
+				carousel.addEventListener("focusout", (event) => {
+					if (!carousel.contains(event.relatedTarget)) heroHasFocus = false;
+				});
+				carousel.addEventListener("keydown", (event) => {
+					if (event.key === "ArrowRight") changeHeroSlide(1);
+					if (event.key === "ArrowLeft") changeHeroSlide(-1);
+				});
+				carousel.addEventListener(
+					"touchstart",
+					(event) => {
+						heroTouchStartX = event.changedTouches[0].clientX;
+					},
+					{ passive: true },
+				);
+				carousel.addEventListener(
+					"touchend",
+					(event) => {
+						if (heroTouchStartX === null) return;
+						const distance =
+							event.changedTouches[0].clientX - heroTouchStartX;
+						if (Math.abs(distance) > 55) {
+							changeHeroSlide(distance < 0 ? 1 : -1);
+						}
+						heroTouchStartX = null;
+					},
+					{ passive: true },
+				);
+
+				setHeroSlide(0);
+				const reducedMotion = window.matchMedia
+					? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+					: false;
+				heroAutoplayPaused = reducedMotion;
+				updateHeroAutoplayControl();
+				if (!reducedMotion) startHeroAutoplay();
 			}
 
 			function toggleLanguage() {
@@ -3759,6 +4452,7 @@
 			// 4. KICKSTART ỨNG DỤNG KHI TẢI TRANG
 			// ==========================================
 			window.onload = () => {
+				initializeHeroCarousel();
 				supplyMap = L.map("realMap").setView([10.375, 105.435], 11);
 				L.tileLayer(
 					"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
